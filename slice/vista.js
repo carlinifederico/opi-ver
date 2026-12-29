@@ -28,7 +28,7 @@ window.vista = {
 };
 if (!solo && location.hash) { const h = C.scenes.findIndex(s => '#' + s.id === location.hash); if (h >= 0) at = h; }
 const mm = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'), send = m => unity && unity.SendMessage('Web', 'Do', m), arrows = on => { for (const b of ['prev', 'next']) $(b).disabled = !on; }; let drag = false, playing = 1, started = 0;
-if (!solo) { for (const b of ['prev', 'next', 'name']) $(b).hidden = false; arrows(false); $('name').textContent = C.scenes[at][es ? 'es' : 'en']; const go = d => inside ? send(d > 0 ? 'next' : 'prev') : location.replace('#' + C.scenes[(at + d + C.scenes.length) % C.scenes.length].id); $('prev').onclick = () => go(-1); $('next').onclick = () => go(1); if (!inside) { arrows(true); addEventListener('hashchange', () => location.reload()); } }
+if (!solo) { for (const b of ['prev', 'next', 'name']) $(b).hidden = false; arrows(false); $('name').textContent = C.scenes[at][es ? 'es' : 'en']; const go = d => { if (inside) return send(d > 0 ? 'next' : 'prev'); const N = C.scenes.filter(s => !s.own); location.replace('#' + N[(N.indexOf(C.scenes[at]) + d + N.length) % N.length].id); }; $('prev').onclick = () => go(-1); $('next').onclick = () => go(1); if (!inside) { arrows(true); addEventListener('hashchange', () => location.reload()); } }
 $('play').onclick = () => send(playing ? 'pause' : 'play'); $('at').oninput = e => { drag = true; send('seek ' + e.target.value); }; $('at').onchange = () => { drag = false; send('go'); };
 
 (async () => {
